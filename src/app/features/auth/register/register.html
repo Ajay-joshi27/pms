@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Register</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <input type="text" formControlName="name" placeholder="Full Name" />
+    <small *ngIf="registerForm.get('name')?.invalid">Invalid Name</small>
+
+    <input type="email" formControlName="email" placeholder="Email" />
+
+    <input type="text" formControlName="mobile" placeholder="Mobile Number" />
+
+    <textarea formControlName="address" placeholder="Address"></textarea>
+
+    <input type="text" formControlName="username" placeholder="Username" />
+
+    <input type="password" formControlName="password" placeholder="Password" />
+
+    <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" />
+
+    <button type="submit">Register</button>
+  </form>
+</div>

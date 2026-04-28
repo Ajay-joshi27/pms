@@ -1,0 +1,28 @@
+\<mat-sidenav-container class="layout">
+
+  <!-- Sidebar -->
+  <mat-sidenav mode="side" opened>
+    <h3 class="logo">PMS</h3>
+
+    <a mat-button routerLink="/customer-home">Home</a>
+    <a mat-button routerLink="/booking">Booking</a>
+    <a mat-button routerLink="/tracking">Tracking</a>
+    <a mat-button routerLink="/history">History</a>
+    <a mat-button routerLink="/payment">Payment</a>
+    <button mat-button (click)="logout()">Logout</button>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content>
+
+    <mat-toolbar color="primary">
+      Parcel Management System
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

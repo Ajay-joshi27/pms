@@ -1,0 +1,24 @@
+<div class="container">
+  <h2>Book Parcel</h2>
+
+  <form [formGroup]="bookingForm">
+
+    <input type="text" formControlName="senderName" placeholder="Sender Name">
+
+    <input type="text" formControlName="receiverName" placeholder="Receiver Name">
+
+    <textarea formControlName="receiverAddress" placeholder="Receiver Address"></textarea>
+
+    <input type="number" formControlName="weight" placeholder="Weight (kg)" (input)="calculateCost()">
+
+    <select formControlName="deliveryType" (change)="calculateCost()">
+      <option value="STANDARD">Standard</option>
+      <option value="EXPRESS">Express</option>
+    </select>
+
+    <h3>Total Cost: ₹{{ cost }}</h3>
+
+    <button (click)="submitBooking()">Submit</button>
+
+  </form>
+</div>

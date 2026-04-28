@@ -1,0 +1,13 @@
+.layout {
+  height: 100vh;
+}
+
+.logo {
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.content {
+  padding: 20px;
+}

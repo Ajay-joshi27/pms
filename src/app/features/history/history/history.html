@@ -1,0 +1,25 @@
+<div class="container">
+  <h2>Booking History</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Sender</th>
+        <th>Receiver</th>
+        <th>Status</th>
+        <th>Cost</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of bookings">
+        <td>{{ b.id }}</td>
+        <td>{{ b.senderName }}</td>
+        <td>{{ b.receiverName }}</td>
+        <td>{{ b.status }}</td>
+        <td>₹{{ b.cost }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

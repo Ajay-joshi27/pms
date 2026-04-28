@@ -1,0 +1,11 @@
+.container {
+  width: 400px;
+  margin: auto;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}

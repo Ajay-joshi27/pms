@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Track Parcel</h2>
+
+  <input type="text"
+         [(ngModel)]="trackingId"
+         placeholder="Enter Tracking ID">
+
+  <button (click)="trackParcel()">Track</button>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div *ngIf="parcel">
+    <h3>Status: {{ parcel.status }}</h3>
+    <p>Sender: {{ parcel.senderName }}</p>
+    <p>Receiver: {{ parcel.receiverName }}</p>
+    <p>Address: {{ parcel.receiverAddress }}</p>
+    <p>Cost: ₹{{ parcel.cost }}</p>
+  </div>
+</div>

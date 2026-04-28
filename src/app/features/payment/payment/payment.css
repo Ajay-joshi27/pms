@@ -1,0 +1,41 @@
+.payment-card {
+  width: 400px;
+  margin: 60px auto;
+  padding: 25px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.summary {
+  margin-bottom: 20px;
+}
+
+.methods label {
+  display: block;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  font-size: 16px;
+  margin-top: 15px;
+  border-radius: 5px;
+}
+
+.success {
+  margin-top: 10px;
+  color: green;
+  font-weight: bold;
+}

@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Officer Dashboard</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Sender</th>
+        <th>Receiver</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of bookings">
+        <td>{{ b.id }}</td>
+        <td>{{ b.senderName }}</td>
+        <td>{{ b.receiverName }}</td>
+
+        <td>
+          <select [(ngModel)]="selectedStatus[b.id]">
+            <option value="BOOKED">Booked</option>
+            <option value="IN_TRANSIT">In Transit</option>
+            <option value="DELIVERED">Delivered</option>
+          </select>
+        </td>
+
+        <td>
+          <button (click)="updateStatus(b.id)">Update</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

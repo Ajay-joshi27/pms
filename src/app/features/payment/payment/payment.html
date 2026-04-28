@@ -1,0 +1,45 @@
+\<div class="payment-card">
+
+  <h2>Complete Payment</h2>
+
+  <div class="summary">
+    <p><strong>Booking ID:</strong> {{ bookingId }}</p>
+    <p><strong>Total Amount:</strong> ₹{{ amount }}</p>
+  </div>
+
+  <h3>Select Payment Method</h3>
+
+  <div class="methods">
+    <label>
+      <input type="radio" [(ngModel)]="method" value="UPI">
+      UPI (Google Pay / PhonePe)
+    </label>
+
+    <label>
+      <input type="radio" [(ngModel)]="method" value="CARD">
+      Debit / Credit Card
+    </label>
+
+    <label>
+      <input type="radio" [(ngModel)]="method" value="COD">
+      Cash on Delivery
+    </label>
+  </div>
+
+  <div *ngIf="method === 'UPI'" class="box">
+    <input type="text" placeholder="Enter UPI ID">
+  </div>
+
+  <div *ngIf="method === 'CARD'" class="box">
+    <input type="text" placeholder="Card Number">
+    <input type="text" placeholder="MM/YY">
+    <input type="text" placeholder="CVV">
+  </div>
+
+  <button class="pay-btn" (click)="makePayment()">
+    Pay ₹{{ amount }}
+  </button>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+
+</div>
