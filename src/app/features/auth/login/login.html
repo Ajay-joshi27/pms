@@ -1,24 +1,48 @@
-<div class="login-container">
-  <h2>Login</h2>
+<div class="login-page">
 
-  <form (ngSubmit)="onLogin()">
-    <input type="text"
-           [(ngModel)]="username"
-           name="username"
-           placeholder="User ID"
-           required
-           minlength="5"
-           maxlength="20" />
+  <div class="glass-card">
 
-    <input type="password"
-           [(ngModel)]="password"
-           name="password"
-           placeholder="Password"
-           required />
+    <h2>Welcome Back 👋</h2>
+    <p class="subtitle">Login to your account</p>
 
-    <button type="submit">Login</button>
-  </form>
+    <form (ngSubmit)="onLogin()">
 
-  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <!-- Username -->
+      <div class="input-group">
+        <input [(ngModel)]="username" name="username" required>
+        <label>Username</label>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input 
+          [type]="showPassword ? 'text' : 'password'" 
+          [(ngModel)]="password" 
+          name="password" 
+          required>
+        <label>Password</label>
+
+        <span class="eye" (click)="togglePassword()">
+          {{ showPassword ? '🙈' : '👁️' }}
+        </span>
+      </div>
+
+      <!-- Error -->
+      <p class="error">{{ errorMessage }}</p>
+
+      <!-- Button -->
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <p class="footer">
+      New user?
+      <a routerLink="/register">Create account</a>
+    </p>
+
+  </div>
+
 </div>
-<button routerLink="/register">Register</button>

@@ -1,24 +1,102 @@
-.login-container {
-  width: 300px;
-  margin: 100px auto;
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+}
+
+/* Glass Card */
+.glass-card {
+  width: 350px;
+  padding: 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  color: white;
   text-align: center;
+  animation: fadeIn 0.6s ease;
 }
 
-input {
-  display: block;
-  width: 100%;
-  margin: 10px 0;
-  padding: 8px;
+h2 {
+  margin-bottom: 5px;
 }
 
-button {
+.subtitle {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Input */
+.input-group {
+  position: relative;
+  margin-top: 20px;
+}
+
+.input-group input {
   width: 100%;
   padding: 10px;
-  background: blue;
-  color: white;
   border: none;
+  border-radius: 6px;
+  outline: none;
 }
 
+/* Floating label */
+.input-group label {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  color: gray;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: -10px;
+  font-size: 12px;
+  color: #ddd;
+}
+
+/* Eye icon */
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+}
+
+/* Button */
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4f46e5;
+}
+
+/* Error */
 .error {
-  color: red;
+  color: #ffb4b4;
+  margin-top: 10px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }

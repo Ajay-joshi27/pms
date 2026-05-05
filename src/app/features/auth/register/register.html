@@ -1,23 +1,46 @@
-<div class="container">
-  <h2>Register</h2>
+<div class="register-page">
 
-  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <div class="card">
 
-    <input type="text" formControlName="name" placeholder="Full Name" />
-    <small *ngIf="registerForm.get('name')?.invalid">Invalid Name</small>
+    <h2>Customer Registration</h2>
 
-    <input type="email" formControlName="email" placeholder="Email" />
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
 
-    <input type="text" formControlName="mobile" placeholder="Mobile Number" />
+      <input formControlName="customerName" placeholder="Customer Name">
+      <input formControlName="email" placeholder="Email">
 
-    <textarea formControlName="address" placeholder="Address"></textarea>
+      <div class="mobile-group">
+        <input formControlName="countryCode" class="code">
+        <input formControlName="mobile" placeholder="Mobile Number">
+      </div>
 
-    <input type="text" formControlName="username" placeholder="Username" />
+      <textarea formControlName="address" placeholder="Address"></textarea>
 
-    <input type="password" formControlName="password" placeholder="Password" />
+      <input formControlName="username" placeholder="Username">
 
-    <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" />
+      <input type="password" formControlName="password" placeholder="Password">
+      <input type="password" formControlName="confirmPassword" placeholder="Confirm Password">
 
-    <button type="submit">Register</button>
-  </form>
+      <select formControlName="preference">
+        <option value="EMAIL">Email</option>
+        <option value="SMS">SMS</option>
+      </select>
+
+      <div class="btn-group">
+        <button type="button" class="reset" (click)="onReset()">Reset</button>
+        <button type="submit">Register</button>
+      </div>
+
+    </form>
+
+    <p class="message">{{ message }}</p>
+
+    <!-- ✅ THIS NOW WORKS -->
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/">Login</a>
+    </p>
+
+  </div>
+
 </div>
